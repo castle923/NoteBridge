@@ -1,0 +1,9 @@
+{
+  "id": "notebridge",
+  "name": "NoteBridge",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "현재 노트나 보관함 그래프를 이 PC의 NoteBridge에서 엽니다.",
+  "author": "NoteBridge",
+  "isDesktopOnly": true
+}

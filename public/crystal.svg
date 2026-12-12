@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 146" fill="none">
+<defs>
+  <linearGradient id="a" x2="1" y2=".6"><stop stop-color="#f5ecff"/><stop offset=".31" stop-color="#ccaaff"/><stop offset=".72" stop-color="#9975ff"/><stop offset="1" stop-color="#4733bc"/></linearGradient>
+  <linearGradient id="b" x1=".25" y1="0" x2=".54" y2="1"><stop stop-color="#e7deff"/><stop offset=".5" stop-color="#9668ff"/><stop offset="1" stop-color="#4522af"/></linearGradient>
+  <linearGradient id="c" x1=".8" y1="0" x2=".3" y2=".9"><stop stop-color="#d7bfff"/><stop offset=".43" stop-color="#8151ee"/><stop offset="1" stop-color="#251a69"/></linearGradient>
+  <linearGradient id="d" x1=".7" y1="0" x2=".4" y2="1"><stop stop-color="#4121be"/><stop offset=".6" stop-color="#7645ec"/><stop offset="1" stop-color="#eac9ff"/></linearGradient>
+  <linearGradient id="e" x1="1" y1=".3" x2="0" y2=".7"><stop stop-color="#402697"/><stop offset=".7" stop-color="#201456"/><stop offset="1" stop-color="#5029b3"/></linearGradient>
+  <linearGradient id="f" x2=".5" y2=".9"><stop stop-color="#4f2fcf"/><stop offset=".45" stop-color="#8153ea"/><stop offset="1" stop-color="#b39cff"/></linearGradient>
+</defs>
+<g stroke-linejoin="round" stroke-width=".6">
+  <path d="M68 3 20 40 5 99 41 134 80 141 112 101 101 45Z" fill="#8f6df6" stroke="#d3beff" stroke-width="1.5"/>
+  <path d="M68 3 20 40 42 48Z" fill="url(#a)" stroke="#f2eaff"/>
+  <path d="M20 40 5 99 42 48Z" fill="url(#b)" stroke="#d1b8ff"/>
+  <path d="M68 3 42 48 83 62Z" fill="url(#b)" stroke="#cbb2ff"/>
+  <path d="M68 3 101 45 83 62Z" fill="url(#a)" stroke="#cfb7ff"/>
+  <path d="M42 48 5 99 31 90Z" fill="url(#a)" stroke="#c2a3ff"/>
+  <path d="M42 48 83 62 31 90Z" fill="url(#c)" stroke="#b492ff"/>
+  <path d="M83 62 31 90 80 141Z" fill="url(#e)" stroke="#7646cc"/>
+  <path d="M5 99 31 90 41 134Z" fill="url(#f)" stroke="#a88aff"/>
+  <path d="M31 90 41 134 80 141Z" fill="url(#d)" stroke="#ad84ff"/>
+  <path d="M83 62 101 45 112 101Z" fill="url(#c)" stroke="#c0a0ff"/>
+  <path d="M83 62 112 101 80 141Z" fill="url(#f)" stroke="#a385ff"/>
+  <path d="M83 62 97 98 80 141Z" fill="#392171" opacity=".72"/>
+  <path d="M31 90 65 81 83 62Z" fill="#bfa6ff" opacity=".22"/>
+  <path d="M42 48 54 24 39 49 31 90Z" fill="#f4e8ff" opacity=".56"/>
+  <path d="M68 3 42 48 20 40M42 48 31 90 80 141M42 48 83 62 101 45" stroke="#f6eaff" opacity=".63"/>
+</g></svg>

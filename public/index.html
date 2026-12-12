@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="__CSRF__">
+<meta name="color-scheme" content="dark">
+<title>NoteBridge · Obsidian 라이브 뷰</title>
+<link rel="icon" href="crystal.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="modelmap.css">
+<link rel="stylesheet" href="hub.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="inHub">
+<section id="hub" aria-label="보관함 라이브 뷰">
+  <div class="hud-head">
+    <button id="hubName" title="보관함 연결">
+      <strong>NOTEBRIDGE <b>/</b> VAULT</strong>
+      <span class="hub-sub">OBSIDIAN <span id="heroVault" class="ell">보관함 여는 중</span><span id="sampleBadge" hidden>예시</span></span>
+    </button>
+    <div class="sensors">
+      <button id="hubNotes" title="노트 검색"><small>NOTES</small><span id="countNotes">–</span></button>
+      <button id="hubLinks" title="전체 그래프"><small>LINKS</small><span id="countEdges">–</span></button>
+      <button id="hubModelBtn" title="모델 선택"><small>MODEL</small><span id="hubModel">–</span></button>
+    </div>
+    <div class="hud-actions">
+      <button class="bare" id="hubFind" data-i="search" aria-label="노트 검색"></button>
+      <button id="hubConnect" aria-label="보관함 연결" title="보관함 연결"><i data-i="folder-plus"></i><span>보관함 연결</span></button>
+      <button id="hubWork" aria-label="작업실 열기" title="작업실 열기"><i data-i="panel-left"></i><span>작업실</span></button>
+      <button id="hubAsk"><i data-i="sparkles"></i>AI 대화</button>
+      <button class="bare" id="hubSettings" data-i="settings" aria-label="AI 연결 설정"></button>
+    </div>
+    <div id="ticks"></div>
+  </div>
+  <div id="universe">
+    <canvas id="fabric" aria-hidden="true"></canvas>
+    <canvas id="pulses" aria-hidden="true"></canvas>
+    <div id="fileCloud"></div>
+    <button id="hubCore">
+      <canvas id="prism" aria-hidden="true"></canvas>
+      <span id="coreTags" aria-hidden="true"></span><span id="coreLabel"></span><span id="coreCaption"></span>
+    </button>
+    <div id="callout">
+      <div class="ticker"><span id="messageStep"></span><span class="fill"></span>
+        <button id="previous" class="icon" data-i="chevron-left" aria-label="이전 단계"></button>
+        <span id="stepCount"></span>
+        <button id="next" class="icon" data-i="chevron-right" aria-label="다음 단계"></button>
+        <button id="sequence" class="icon" aria-label="자동 둘러보기"></button>
+      </div>
+      <button id="messageBody"><strong class="ell" id="messageTitle"></strong><span id="messageText"></span><span id="messageAction"></span></button>
+    </div>
+    <div class="hud-tools">
+      <button id="motion" class="icon" aria-label="모션 일시정지"></button>
+      <button id="hubRefresh" class="icon" data-i="refresh-cw" aria-label="보관함 새로고침"></button>
+      <button id="hubExpand" class="icon" data-i="maximize" aria-label="그래프 크게 보기"></button>
+    </div>
+  </div>
+  <div id="dials" aria-label="보관함 도구"></div>
+</section>
+<header>
+  <div class="brand"><img src="crystal.svg" alt="">NoteBridge</div>
+  <button id="toHub" title="라이브 뷰" aria-label="라이브 뷰"><i data-i="orbit"></i><span>라이브 뷰</span></button>
+  <button id="mobileLeft" data-i="panel-left" class="icon mobile" aria-label="탐색기"></button>
+  <button id="vault" class="flat"><i data-i="folder-open"></i><strong id="vaultName">보관함</strong><span id="demo" hidden>예시</span><i data-i="chevron-down"></i></button>
+  <span class="fill"></span>
+  <button id="runtime" class="flat" title="보관함 위치 및 종료"><b class="dot good"></b> 로컬 서버</button>
+  <button id="connect" class="primary"><i data-i="folder-plus"></i><span>보관함 연결</span></button>
+  <button class="icon" id="settings" data-i="settings" aria-label="AI 연결 설정"></button>
+  <button class="icon mobile" id="mobileRight" data-i="message-square-text" aria-label="AI 어시스턴트"></button>
+</header>
+<main>
+  <div id="shade"></div>
+  <aside id="library">
+    <div class="section-title"><h2>노트 탐색기</h2><span class="fill"></span>
+      <button id="refresh" class="icon" data-i="refresh-cw" aria-label="노트 새로고침"></button>
+      <button id="new" class="icon" data-i="square-pen" aria-label="새 노트 작성"></button>
+    </div>
+    <label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="노트 검색" maxlength="500" aria-label="노트 검색"><kbd>Ctrl K</kbd></label>
+    <div id="files" class="scroll"></div>
+    <section id="services">
+      <div class="section-title"><h3>AI 연결</h3><span class="fill"></span><button class="icon" id="manage" data-i="sliders-horizontal" aria-label="모델 관리"></button></div>
+      <div id="providers"></div>
+    </section>
+  </aside>
+  <section id="stage">
+    <nav>
+      <button id="left" class="icon" data-i="panel-left" aria-label="탐색기 접기 또는 펼치기"></button>
+      <div class="switch"><button id="graphTab" class="on"><i data-i="network"></i>그래프</button><button id="readTab"><i data-i="book-open"></i>노트</button><button id="mapTab"><i data-i="workflow"></i>AI 연결</button></div>
+      <div class="fill"></div>
+      <button id="export" class="icon" data-i="download" aria-label="Obsidian Canvas 내보내기"></button>
+      <button id="expand" class="icon" data-i="maximize" aria-label="그래프 크게 보기"></button>
+      <button id="right" class="icon" data-i="panel-right" aria-label="AI 패널 접기 또는 펼치기"></button>
+    </nav>
+    <div id="graphView">
+      <div id="stats"></div>
+      <div id="plane" aria-label="노트 연결 그래프">
+        <canvas id="links"></canvas>
+        <div id="nodes"></div>
+      </div>
+      <div id="legend"></div>
+      <div class="zoom">
+        <button class="icon" data-i="minus" aria-label="축소" id="minus"></button><span id="percent">100%</span><button class="icon" data-i="plus" aria-label="확대" id="plus"></button><em></em>
+        <button class="icon" data-i="scan" aria-label="화면에 맞추기" id="fit"></button>
+      </div>
+    </div>
+    <div id="reader" class="scroll" hidden></div>
+    <div id="aiMap" hidden></div>
+    <div id="details"></div>
+  </section>
+  <aside id="chat">
+    <div class="section-title"><i data-i="sparkles"></i><h2>AI 어시스턴트</h2><span class="fill"></span>
+      <button class="icon" id="clear" data-i="square-pen" aria-label="새 대화"></button>
+      <button class="icon mobile" id="closeChat" data-i="x" aria-label="채팅 닫기"></button>
+    </div>
+    <div class="modelrow"><button class="box" id="model"></button><button class="box" id="compare" aria-label="여러 모델 비교"><i data-i="git-compare-arrows"></i>비교</button></div>
+    <div id="conversation" class="scroll" aria-live="polite">
+      <div id="intro">
+        <div class="aistar"><i data-i="sparkles"></i></div>
+        <h1>노트에 질문해 보세요</h1>
+        <p>참고 노트에서 답을 찾거나<br>새로운 아이디어를 정리해 보세요.</p>
+        <div class="suggest">
+          <button data-task="선택한 노트의 핵심을 세 줄로 요약해 줘."><i data-i="text-quote"></i>핵심 내용 요약하기<i data-i="arrow-up-right"></i></button>
+          <button data-task="참고 노트에서 실행할 일을 찾아 일정과 함께 체크리스트로 만들어 줘."><i data-i="list-checks"></i>할 일 추출하기<i data-i="arrow-up-right"></i></button>
+          <button data-task="노트 속 아이디어를 연결해서 다음에 시도할 만한 실험을 세 가지 제안해 줘."><i data-i="lightbulb"></i>아이디어 확장하기<i data-i="arrow-up-right"></i></button>
+        </div>
+      </div>
+      <div id="messages"></div>
+    </div>
+    <div id="compose">
+      <div id="sources"></div>
+      <div class="prompt">
+        <textarea id="question" placeholder="질문하거나 내용을 붙여 넣으세요" maxlength="16000" rows="2" aria-label="AI에 보낼 내용"></textarea>
+        <div class="row">
+          <button id="attach" class="flat"><i data-i="circle-plus"></i>노트 추가</button><span class="fill"></span>
+          <button id="send" class="primary icon" data-i="arrow-up" aria-label="질문 보내기"></button>
+        </div>
+      </div>
+      <div id="privacy"></div>
+    </div>
+  </aside>
+</main>
+<dialog id="dialog"><div class="modalhead"><h2 id="caption"></h2><span class="fill"></span><button class="icon" data-i="x" id="dismiss" aria-label="닫기"></button></div>
+  <div id="modalBody" class="scroll"></div><div id="problem" role="alert" hidden></div><div id="actions"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

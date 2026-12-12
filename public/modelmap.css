@@ -1,0 +1,239 @@
+#aiMap {
+  background: #090817;
+  overflow: auto;
+}
+#aiMap .mmShell {
+  --mm-pink: #ff70bd;
+  --mm-muted: #b5aed0;
+  --mm-mono: Consolas, 'Courier New', Pretendard, monospace;
+  height: 100%;
+  min-height: 294px;
+  width: 100%;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 46%,#60245d44,transparent 52%),
+    linear-gradient(90deg,#8a6ece0b 1px,transparent 1px) center/24px 24px,
+    linear-gradient(#8a6ece0b 1px,transparent 1px) center/24px 24px,
+    radial-gradient(ellipse at 50% 46%, #1b1034,#0e0b20 57%,#090817 90%);
+  container-type: size;
+}
+#aiMap .mmField {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#aiMap .mmTelemetry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 16px;
+  height: 38px;
+  font: 11px var(--mm-mono);
+  color: var(--mm-muted);
+  letter-spacing: .35px;
+  position: relative;
+  border-bottom: 1px solid #60507d70;
+}
+#aiMap .mmTelemetry:after {
+  content: '';
+  height: 2px;
+  width: 44px;
+  position: absolute;
+  bottom: -1px;
+  background: var(--mm-pink);
+  box-shadow: 0 0 9px #ff70bd6b;
+}
+#aiMap .mmTelemetry span:first-child {color: #ede5ff; letter-spacing: 1.4px; margin-right: auto}
+#aiMap .mmTelemetry span:last-child {color: var(--mm-pink)}
+#aiMap .mmService {
+  --edge: #8b79b8;
+  --ink: #d0c0ef;
+  --paper: #100d21;
+  padding: 0;
+  transform: translate(-50%,-50%);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  position: absolute;
+  box-shadow: none;
+  text-align: left;
+  font-family: var(--mm-mono);
+  transition: filter .18s ease;
+  filter: drop-shadow(0 3px 9px #0803118f);
+}
+#aiMap .mmService.live {
+  --edge: var(--mm-pink);
+  --ink: #ff96cd;
+  --paper: #1c0e25;
+  filter: drop-shadow(0 0 10px #fc47a74a);
+}
+#aiMap .mmService:is(:hover,:focus-visible) {
+  --edge: #ecd9ff;
+  filter: drop-shadow(0 0 9px #da94ff42);
+}
+#aiMap .mmService:before,#aiMap .mmService:after {
+  content: '';
+  inset: 0;
+  position: absolute;
+  clip-path: polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%);
+  background: var(--edge);
+}
+#aiMap .mmService:after {
+  inset: 1px;
+  clip-path: polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  background:
+    linear-gradient(45deg,transparent 48%,var(--edge) 49% 54%,transparent 55%) top right / 12px 12px no-repeat,
+    linear-gradient(130deg,#c19dff16,transparent 63%),var(--paper);
+}
+#aiMap .mmPaper {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 9px 6px;
+  justify-content: space-between;
+  color: #f4efff;
+  position: relative;
+}
+#aiMap .mmPaper:before, #aiMap .mmPaper:after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: calc(50% - 2px);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  left: -2px;
+}
+#aiMap .mmPaper:after {left: auto;right: -2px}
+#aiMap .mmIndex {
+  align-self: flex-start;
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 17px;
+  padding: 0 6px;
+  background: #2d2047;
+  border: 1px solid var(--edge);
+  color: #f0deff;
+  margin-left: -9px;
+  margin-top: -6px;
+}
+#aiMap .live .mmIndex {background: var(--mm-pink);color: #190d23;font-weight: 700}
+#aiMap .mmName,#aiMap .mmStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#aiMap .mmName strong {
+  font-size: clamp(14px,2.15cqw,17px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -.5px;
+}
+#aiMap .mmService .logo,#aiMap .mmService .logo svg {width: 20px;height: 20px}
+#aiMap .mmService .mmSubtitle {
+  display: block;
+  color: var(--mm-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+#aiMap .mmStatus {
+  justify-content: space-between;
+  border-top: 1px solid #8c74ca3b;
+  padding-top: 5px;
+  color: var(--ink);
+}
+#aiMap .mmService .serviceState {
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  font: 500 11.5px Pretendard,sans-serif;
+  background: none;
+}
+#aiMap .serviceState:before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  content: '';
+  margin-right: 5px;
+  vertical-align: 2px;
+  border: 1px solid var(--edge);
+}
+#aiMap .live .serviceState:before {background: var(--mm-pink);box-shadow: 0 0 7px #ff70bda6}
+#aiMap .mmStatus svg {width: 14px;height: 14px}
+#aiMap .mmCore {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #f1e7ff;
+}
+#aiMap .mmCore:hover {box-shadow: inset 0 0 27px #b591fb50}
+#aiMap canvas.mmCrystal {
+  position: static;
+  filter: drop-shadow(0 0 14px #ac75ff77);
+  flex-shrink: 0;
+}
+#aiMap .mmCore .ell {
+  width: auto;
+  max-width: 74%;
+  font: 600 clamp(12px,1.85cqw,15px)/1.28 Pretendard,sans-serif;
+  color: inherit;
+  text-align: center;
+}
+#aiMap .mmCore small {
+  display: inline;
+  color: #cabce8;
+  font: 500 11px/1.4 Pretendard,sans-serif;
+}
+#aiMap .mmSmall .mmCore small {display: none}
+#aiMap .mmDense .mmService .mmSubtitle {display: none}
+#aiMap .mmDense .mmPaper {padding-bottom: 5px}
+#aiMap .mmDense .mmIndex {font-size: 9px;line-height: 14px;letter-spacing: .2px;padding: 0 4px}
+#aiMap .mmDense .mmName {gap: 5px}
+#aiMap .mmDense .mmName strong {font-size: 13px}
+#aiMap .mmDense .mmService .logo,#aiMap .mmDense .mmService .logo svg {width: 15px;height: 15px}
+#aiMap .mmDense .mmStatus {padding-top: 3px}
+#aiMap #mapCompare {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  padding: 8px 16px;
+  color: #ffe9f7;
+  border-radius: 2px;
+  background: #2c142f;
+  border: 1px solid #ed6db1b3;
+  font-size: 13px;
+  gap: 8px;
+}
+#aiMap #mapCompare svg {width: 15px;height: 15px;color: var(--mm-pink)}
+#aiMap #mapCompare:hover {background: #552044;border-color: var(--mm-pink)}
+@container(max-height:430px){
+  #aiMap .mmTelemetry{height: 27px}
+  #aiMap #mapCompare{bottom: 6px;padding: 6px 12px}
+}
+@container(max-width:400px){
+  #aiMap .mmTelemetry{font-size: 10px;gap: 6px;margin: 0 9px}
+  #aiMap .mmTelemetry span:first-child{letter-spacing: .4px}
+  #aiMap .mmName{gap: 4px}
+  #aiMap .mmName strong{font-size: 13px}
+  #aiMap .mmService .logo,#aiMap .mmService .logo svg{width: 15px;height: 15px}
+}
+@container(max-width:360px){
+  #aiMap .mmService .mmPaper{padding-inline: 6px}
+  #aiMap .mmService .mmIndex{margin-left: -6px}
+  #aiMap .mmService .mmName strong{font-size: 12px}
+  #aiMap .mmCore .ell{font-size: 10px}
+}

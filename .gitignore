@@ -1,0 +1,9 @@
+node_modules/
+.qa/
+*.log
+*.zip
+.env
+.env.*
+*.dpapi
+.notebridge/
+.obsidian/
